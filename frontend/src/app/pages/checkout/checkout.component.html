@@ -1,0 +1,68 @@
+<app-navbar variant="shop" brandLink="/shop" />
+
+<div class="container">
+  <h1 class="page-title">Checkout</h1>
+
+  @if (!lines.length) {
+    <div class="cart-empty">
+      <p>Nothing to checkout.</p>
+      <a routerLink="/shop" class="btn btn-primary" style="display:inline-block;margin-top:1rem;text-decoration:none;">Shop now</a>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-items">
+        <table class="cart-table">
+          <thead>
+            <tr><th>Item</th><th>Variant</th><th>Qty</th><th>Line</th></tr>
+          </thead>
+          <tbody>
+            @for (i of lines; track i.variantId) {
+              <tr>
+                <td><strong>{{ i.name }}</strong></td>
+                <td>{{ i.size }} / {{ i.color }}</td>
+                <td>{{ i.quantity }}</td>
+                <td>{{ formatPrice(i.price * i.quantity) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <label class="field-label">Promo code</label>
+        <div class="promo-row">
+          <input type="text" [(ngModel)]="promoCode" placeholder="e.g. WELCOME10" maxlength="40" autocomplete="off" (keydown.enter)="$event.preventDefault(); applyPromoCode()" />
+          <button type="button" class="btn btn-outline btn-sm" (click)="applyPromoCode()">Apply</button>
+        </div>
+        @if (promoMsg) {
+          <p class="msg card-msg card-msg--{{ promoMsgType }}" style="margin:0.25rem 0 1rem;">{{ promoMsg }}</p>
+        }
+
+        <label class="field-label">Ship to address</label>
+        <textarea [(ngModel)]="shippingAddress" rows="3" placeholder="Street, city, postal code, country"></textarea>
+        <label class="chk" style="margin:0.5rem 0 1rem;">
+          <input type="checkbox" [(ngModel)]="saveToProfile" /> Save address to my account
+        </label>
+
+        <label class="field-label">Payment method</label>
+        <select [(ngModel)]="paymentMethod">
+          <option value="CARD">Card (sandbox gateway)</option>
+          <option value="COD">Cash on delivery</option>
+        </select>
+      </div>
+
+      <aside class="cart-summary ui-enhanced shadow-card rounded-xl">
+        <h2>Order Summary</h2>
+        <div class="summary-row"><span>Subtotal</span><span>{{ formatPrice(totals.subtotal) }}</span></div>
+        @if (appliedPromo) {
+          <div class="summary-row summary-discount"><span>Promo ({{ appliedPromo.code }})</span><span>−{{ formatPrice(appliedPromo.discountAmount) }}</span></div>
+        }
+        <div class="summary-row"><span>Tax (12%)</span><span>{{ formatPrice(totals.tax) }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>{{ totals.shipping === 0 ? 'FREE' : formatPrice(totals.shipping) }}</span></div>
+        <div class="summary-row summary-total"><span>Total</span><span>{{ formatPrice(totals.total) }}</span></div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:1.25rem;" [disabled]="placing" (click)="placeOrder()">Place Order</button>
+        @if (checkoutMsg) {
+          <p class="msg card-msg card-msg--{{ checkoutMsgType }}" style="margin-top:0.75rem;">{{ checkoutMsg }}</p>
+        }
+      </aside>
+    </div>
+  }
+</div>

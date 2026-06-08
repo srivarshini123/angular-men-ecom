@@ -1,0 +1,63 @@
+<app-navbar variant="auth" [showRegisterLink]="true" />
+
+<div class="container pt-8 sm:pt-16">
+  <h1 style="font-family: var(--font-display); text-align: center; margin-bottom: 1.5rem;">Sign In</h1>
+  <div class="auth-grid">
+    @if (!showForgot) {
+      <div class="auth-card ui-enhanced shadow-card rounded-xl transition-all hover:shadow-glow">
+        <h2>Login</h2>
+        <label>Email</label>
+        <div class="input-field-group">
+          <i class="fa-solid fa-envelope field-icon"></i>
+          <input type="email" [(ngModel)]="loginEmail" placeholder="name@domain.com" />
+        </div>
+        <label>Password</label>
+        <div class="input-field-group">
+          <i class="fa-solid fa-lock field-icon"></i>
+          <input [type]="loginPasswordVisible ? 'text' : 'password'" [(ngModel)]="loginPassword" placeholder="••••••••" />
+          <i class="fa-solid visibility-toggle" [class.fa-eye]="!loginPasswordVisible" [class.fa-eye-slash]="loginPasswordVisible" (click)="togglePassword('login')"></i>
+        </div>
+        <button type="button" class="btn btn-primary" (click)="login()">Login</button>
+        @if (loginMsg) {
+          <p class="msg card-msg card-msg--{{ loginMsgType }}">{{ loginMsg }}</p>
+        }
+        <p style="margin-top:0.85rem;font-size:0.85rem;"><a href="#" style="color:var(--gold);" (click)="$event.preventDefault(); showForgot = true">Forgot password?</a></p>
+        <p style="margin-top:1.25rem;font-size:0.85rem;color:var(--muted); border-top: 1px solid var(--border); padding-top: 1rem;">New here? <a routerLink="/register" style="color:var(--gold);font-weight:600;">Create an account</a></p>
+      </div>
+    } @else {
+      <div class="auth-card ui-enhanced shadow-card rounded-xl transition-all hover:shadow-glow">
+        <h2>Reset password</h2>
+        <p class="msg" style="margin-top:0; line-height: 1.4;">Enter your account email. We will send a 6-digit code.</p>
+        <label>Email</label>
+        <div class="input-field-group">
+          <i class="fa-solid fa-envelope field-icon"></i>
+          <input type="email" [(ngModel)]="forgotEmail" placeholder="name@domain.com" />
+        </div>
+        <button type="button" class="btn btn-primary" (click)="sendResetCode()">Send reset code</button>
+        @if (forgotMsg) {
+          <p class="msg card-msg card-msg--{{ forgotMsgType }}">{{ forgotMsg }}</p>
+        }
+        @if (showResetBox) {
+          <div class="otp-box">
+            <label>Reset code</label>
+            <div class="input-field-group">
+              <i class="fa-solid fa-key field-icon"></i>
+              <input [(ngModel)]="resetOtp" type="text" maxlength="6" placeholder="6-digit code" />
+            </div>
+            <label>New password</label>
+            <div class="input-field-group">
+              <i class="fa-solid fa-lock field-icon"></i>
+              <input [type]="resetPasswordVisible ? 'text' : 'password'" [(ngModel)]="resetPassword" minlength="8" placeholder="••••••••" />
+              <i class="fa-solid visibility-toggle" [class.fa-eye]="!resetPasswordVisible" [class.fa-eye-slash]="resetPasswordVisible" (click)="togglePassword('reset')"></i>
+            </div>
+            <button type="button" class="btn btn-outline" (click)="updatePassword()">Update password</button>
+            @if (resetMsg) {
+              <p class="msg card-msg card-msg--{{ resetMsgType }}">{{ resetMsg }}</p>
+            }
+          </div>
+        }
+        <p style="margin-top:1rem;font-size:0.85rem; border-top: 1px solid var(--border); padding-top: 1rem;"><a routerLink="/register" style="color:var(--gold);">Create account instead</a></p>
+      </div>
+    }
+  </div>
+</div>

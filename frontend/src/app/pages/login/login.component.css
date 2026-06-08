@@ -1,0 +1,11 @@
+.auth-grid { display: grid; grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+.auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem 1.75rem; }
+.auth-card h2 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 1rem; color: var(--gold); }
+.auth-card label { display: block; font-size: 0.75rem; color: var(--muted); margin: 0.75rem 0 0.25rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.auth-card input, .auth-card select, .auth-card textarea { width: 100%; padding: 0.65rem 0.65rem 0.65rem 2.25rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-family: inherit; }
+.auth-card .btn { width: 100%; margin-top: 1.25rem; }
+.otp-box { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.input-field-group { position: relative; width: 100%; }
+.input-field-group .field-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; pointer-events: none; }
+.input-field-group .visibility-toggle { position: absolute; right: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; cursor: pointer; transition: color 0.2s; }
+.input-field-group .visibility-toggle:hover { color: var(--gold); }

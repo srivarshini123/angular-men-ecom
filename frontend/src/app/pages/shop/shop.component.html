@@ -1,0 +1,70 @@
+<app-navbar variant="shop" />
+
+<section class="hero relative overflow-hidden py-12 md:py-16">
+  <div class="absolute inset-0 bg-gradient-to-b from-amber-900/15 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
+  <div class="relative z-10">
+    <h1 class="font-display text-4xl md:text-6xl font-medium tracking-tight text-atelier-text mb-3 animate-slide-up">Premium Menswear</h1>
+    <p class="text-atelier-muted max-w-lg mx-auto text-base md:text-lg animate-fade-in">Handpicked suits and formal shirts for the modern gentleman.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="search-bar max-w-xl mx-auto mb-6">
+    <input
+      type="search"
+      class="rounded-lg border-atelier-border focus:ring-2 focus:ring-atelier-gold/40 transition-shadow"
+      placeholder="Search suits, shirts, navy…"
+      autocomplete="off"
+      [(ngModel)]="searchInput"
+      (keydown.enter)="runSearch()"
+      (input)="onSearchInput()"
+    />
+    <button type="button" class="btn btn-primary btn-sm rounded-lg shadow-md hover:shadow-glow" (click)="runSearch()">Search</button>
+  </div>
+
+  <div class="filters flex flex-wrap justify-center gap-3 mb-8">
+    <button
+      type="button"
+      class="filter-btn rounded-full px-5 py-2 transition-all duration-200 hover:scale-105"
+      [class.active]="currentCategory === ''"
+      (click)="setCategory('')"
+    >All</button>
+    <button
+      type="button"
+      class="filter-btn rounded-full px-5 py-2 transition-all duration-200 hover:scale-105"
+      [class.active]="currentCategory === 'Suits'"
+      (click)="setCategory('Suits')"
+    >Suits</button>
+    <button
+      type="button"
+      class="filter-btn rounded-full px-5 py-2 transition-all duration-200 hover:scale-105"
+      [class.active]="currentCategory === 'Shirts'"
+      (click)="setCategory('Shirts')"
+    >Shirts</button>
+  </div>
+
+  <div class="product-grid">
+    @if (loading) {
+      <p class="loading">Loading collection…</p>
+    } @else if (error) {
+      <p class="error-msg">{{ error }}</p>
+    } @else if (!products.length) {
+      <p class="loading">{{ emptyHint() }}</p>
+    } @else {
+      @for (p of products; track p.id) {
+        <article class="product-card ui-enhanced shadow-card hover:shadow-glow" [routerLink]="['/product', p.id]">
+          <div class="img-wrap" [class]="p.imageUrl ? '' : (p.imageKey || '')">
+            @if (p.imageUrl) {
+              <img [src]="p.imageUrl" [alt]="p.name" />
+            }
+          </div>
+          <div class="info">
+            <span class="category">{{ p.category || '' }}</span>
+            <h3>{{ p.name }}</h3>
+            <p class="price">{{ formatPrice(p.basePrice) }}</p>
+          </div>
+        </article>
+      }
+    }
+  </div>
+</div>

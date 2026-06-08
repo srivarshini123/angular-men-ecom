@@ -1,0 +1,57 @@
+<app-navbar variant="shop" brandLink="/shop" />
+
+<div class="container">
+  <h1 class="page-title">Your Cart</h1>
+
+  @if (!cart.length) {
+    <div class="cart-empty">
+      <p>Your cart is empty.</p>
+      <a routerLink="/shop" class="btn btn-primary" style="display:inline-block;margin-top:1rem;text-decoration:none;">Continue Shopping</a>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-items">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Variant</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Line total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of cart; track $index; let idx = $index) {
+              <tr>
+                <td><strong>{{ item.name }}</strong></td>
+                <td>{{ item.size }} / {{ item.color }}</td>
+                <td>{{ formatPrice(item.price) }}</td>
+                <td>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn" (click)="updateQty(idx, 'dec')" aria-label="Decrease">−</button>
+                    <span class="qty-val">{{ item.quantity }}</span>
+                    <button type="button" class="qty-btn" (click)="updateQty(idx, 'inc')" aria-label="Increase">+</button>
+                  </div>
+                </td>
+                <td>{{ formatPrice(item.price * item.quantity) }}</td>
+                <td><button type="button" class="link-btn" (click)="updateQty(idx, 'remove')">Remove</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <aside class="cart-summary ui-enhanced shadow-card rounded-xl">
+        <h2>Order Summary</h2>
+        <div class="summary-row"><span>Subtotal</span><span>{{ formatPrice(totals.subtotal) }}</span></div>
+        <div class="summary-row"><span>Tax (12%)</span><span>{{ formatPrice(totals.tax) }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>{{ totals.shipping === 0 ? 'FREE' : formatPrice(totals.shipping) }}</span></div>
+        <p class="shipping-hint">{{ shippingNote }}</p>
+        <div class="summary-row summary-total"><span>Total</span><span>{{ formatPrice(totals.total) }}</span></div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:1.25rem;" (click)="proceedToCheckout()">Proceed to Checkout</button>
+        <a routerLink="/shop" class="btn btn-outline" style="display:block;text-align:center;margin-top:0.75rem;text-decoration:none;">Continue Shopping</a>
+      </aside>
+    </div>
+  }
+</div>

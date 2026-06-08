@@ -1,0 +1,111 @@
+<app-navbar variant="shop" brandLink="/shop" />
+
+<div class="container">
+  <h1 class="page-title">My Orders</h1>
+
+  @if (banner) {
+    <div class="order-banner animate-scale-in shadow-card rounded-xl">
+      <strong>Order #{{ banner.orderId }} placed successfully.</strong>
+      <span>
+        Total {{ formatPrice(banner.total) }}
+        @if (banner.discount > 0) {
+          (incl. −{{ formatPrice(banner.discount) }} promo)
+        }
+        · Ships to {{ banner.shippingAddress }}
+      </span>
+    </div>
+  }
+
+  @if (loading) {
+    <p class="loading">Loading orders…</p>
+  } @else if (error) {
+    <p class="error-msg">{{ error }}</p>
+  } @else if (orderDetail) {
+    <p><a routerLink="/orders" class="back-link">← All orders</a></p>
+    <div class="order-detail">
+      <div class="order-card-head" style="margin-bottom:1rem;">
+        <strong style="font-size:1.25rem;">Order #{{ orderDetail.id }}</strong>
+        <span class="status-pill">{{ orderDetail.status }}</span>
+      </div>
+      <p class="order-meta">Placed {{ formatOrderDate(orderDetail.orderDate) }} · Payment {{ orderDetail.paymentStatus }} ({{ orderDetail.paymentMethod }})</p>
+      <p class="order-meta"><strong>Ship to:</strong> {{ orderDetail.shippingAddress || '—' }}</p>
+      <p class="order-meta">
+        Expected delivery: {{ orderDetail.expectedDeliveryDate || '—' }}
+        @if (orderDetail.actualDeliveryDate) {
+          · Delivered {{ orderDetail.actualDeliveryDate }}
+        }
+      </p>
+      @if (orderDetail.returnReason) {
+        <p class="order-meta"><strong>Return reason:</strong> {{ orderDetail.returnReason }}</p>
+      }
+
+      <h2 class="detail-section-title">Tracking</h2>
+      <ol class="tracking-stepper">
+        @for (s of orderDetail.trackingSteps; track s.label) {
+          <li class="tracking-step" [class.done]="s.completed" [class.active]="s.active">
+            <span class="dot"></span>
+            <span class="label">{{ s.label }}</span>
+          </li>
+        }
+      </ol>
+
+      <h2 class="detail-section-title">Items</h2>
+      <table class="cart-table">
+        <thead><tr><th>Product</th><th>Variant</th><th>Qty</th><th>Line</th></tr></thead>
+        <tbody>
+          @for (i of orderDetail.items; track $index) {
+            <tr>
+              <td>{{ i.productName }}</td>
+              <td>{{ i.size }} / {{ i.color }}</td>
+              <td>{{ i.quantity }}</td>
+              <td>{{ formatPrice(i.lineTotal) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <aside class="cart-summary" style="margin-top:1.5rem;position:static;">
+        <div class="summary-row"><span>Subtotal</span><span>{{ formatPrice(orderDetail.subtotal) }}</span></div>
+        @if (orderDetail.discount > 0) {
+          <div class="summary-row summary-discount"><span>Promo ({{ orderDetail.promoCode || '' }})</span><span>−{{ formatPrice(orderDetail.discount) }}</span></div>
+        }
+        <div class="summary-row"><span>Tax</span><span>{{ formatPrice(orderDetail.tax) }}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>{{ orderDetail.shipping === 0 ? 'FREE' : formatPrice(orderDetail.shipping) }}</span></div>
+        <div class="summary-row summary-total"><span>Total</span><span>{{ formatPrice(orderDetail.total) }}</span></div>
+      </aside>
+
+      <div class="order-actions">
+        <p class="rule-hint">{{ orderDetail.cancelMessage }}</p>
+        <button type="button" class="btn btn-outline" [disabled]="!orderDetail.canCancel" (click)="cancelOrder(orderDetail.id)">Cancel Order</button>
+        <p class="rule-hint">{{ orderDetail.returnMessage }}</p>
+        @if (orderDetail.canReturn) {
+          <label for="returnReason" class="form-label" style="display:block;margin-top:1rem;margin-bottom:0.5rem;font-weight:600;">Reason for return</label>
+          <textarea id="returnReason" [(ngModel)]="returnReason" rows="4" style="width:100%;padding:0.85rem;border:1px solid rgba(148,163,184,0.4);border-radius:0.75rem;background:rgba(15,20,25,0.9);color:var(--text);resize:vertical;margin-bottom:0.75rem;" placeholder="Describe why you're returning this product"></textarea>
+        }
+        <button type="button" class="btn btn-outline" [disabled]="!orderDetail.canReturn" (click)="requestReturn(orderDetail.id)">Request Return</button>
+        @if (actionMsg) {
+          <p class="msg card-msg card-msg--{{ actionMsgType }}">{{ actionMsg }}</p>
+        }
+      </div>
+    </div>
+  } @else if (!orders.length) {
+    <div class="cart-empty">
+      <p>No orders yet.</p>
+      <a routerLink="/shop" class="btn btn-primary" style="display:inline-block;margin-top:1rem;text-decoration:none;">Start Shopping</a>
+    </div>
+  } @else {
+    <div class="order-list">
+      @for (o of orders; track o.id) {
+        <article class="order-card ui-enhanced shadow-card rounded-lg transition-all">
+          <div class="order-card-head">
+            <strong>Order #{{ o.id }}</strong>
+            <span class="status-pill">{{ o.status }}</span>
+          </div>
+          <p class="order-meta">{{ formatPrice(o.total) }} · {{ o.itemCount }} item(s) · {{ formatOrderDate(o.orderDate) }}</p>
+          <p class="order-meta">Payment: {{ o.paymentStatus }} · Est. delivery {{ o.expectedDeliveryDate || '—' }}</p>
+          <a [routerLink]="['/orders', o.id]" class="btn btn-outline btn-sm">View &amp; Track</a>
+        </article>
+      }
+    </div>
+  }
+</div>

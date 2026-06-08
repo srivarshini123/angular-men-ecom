@@ -1,0 +1,91 @@
+<app-navbar variant="auth" [showLoginLink]="true" />
+
+<div class="container pt-8 sm:pt-12">
+  <h1 style="font-family: var(--font-display); text-align: center; margin-bottom: 1.5rem;">Create Account</h1>
+  <div class="auth-grid">
+    <div class="auth-card ui-enhanced shadow-card rounded-xl transition-all hover:shadow-glow">
+      <h2>Register</h2>
+      <div class="form-row">
+        <div>
+          <label>Username</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-user field-icon"></i>
+            <input type="text" [(ngModel)]="username" placeholder="username" />
+          </div>
+        </div>
+        <div>
+          <label>Email</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-envelope field-icon"></i>
+            <input type="email" [(ngModel)]="email" placeholder="name@domain.com" />
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Password</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-lock field-icon"></i>
+            <input [type]="regPasswordVisible ? 'text' : 'password'" [(ngModel)]="password" placeholder="••••••••" />
+            <i class="fa-solid visibility-toggle" [class.fa-eye]="!regPasswordVisible" [class.fa-eye-slash]="regPasswordVisible" (click)="togglePassword('reg')"></i>
+          </div>
+        </div>
+        <div>
+          <label>Confirm Password</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-lock field-icon"></i>
+            <input [type]="confirmPasswordVisible ? 'text' : 'password'" [(ngModel)]="confirmPassword" placeholder="••••••••" />
+            <i class="fa-solid visibility-toggle" [class.fa-eye]="!confirmPasswordVisible" [class.fa-eye-slash]="confirmPasswordVisible" (click)="togglePassword('confirm')"></i>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Phone</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-phone field-icon"></i>
+            <input type="tel" [(ngModel)]="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+        </div>
+        <div>
+          <label>Address</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-location-dot field-icon"></i>
+            <input type="text" [(ngModel)]="address" placeholder="123 Luxury St, City" />
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Date of birth</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-calendar field-icon"></i>
+            <input type="date" [(ngModel)]="dob" />
+          </div>
+        </div>
+        <div></div>
+      </div>
+      <button type="button" class="btn btn-primary" (click)="register()">Register</button>
+      @if (regMsg) {
+        <p class="msg card-msg card-msg--{{ regMsgType }}">{{ regMsg }}</p>
+      }
+      @if (showOtpBox) {
+        <div class="otp-box">
+          <label style="line-height: 1.4;">OTP (check your email; if mail is off, see server console)</label>
+          <div class="input-field-group">
+            <i class="fa-solid fa-key field-icon"></i>
+            <input [(ngModel)]="otpCode" type="text" maxlength="6" placeholder="6-digit code" />
+          </div>
+          <button type="button" class="btn btn-outline" (click)="verifyOtp()">Verify OTP</button>
+          <button type="button" class="btn btn-outline" style="margin-top: 0.5rem;" (click)="resendOtp()">Resend OTP</button>
+          @if (otpMsg) {
+            <p class="msg card-msg card-msg--{{ otpMsgType }}">{{ otpMsg }}</p>
+          }
+        </div>
+      }
+      <p style="margin-top:1.25rem; font-size:0.85rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+        <a routerLink="/login" style="color:var(--gold);">Already have an account? Login</a>
+      </p>
+    </div>
+  </div>
+</div>

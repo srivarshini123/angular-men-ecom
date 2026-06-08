@@ -1,0 +1,131 @@
+<app-navbar variant="landing" />
+
+<div class="w-full bg-slate-950 text-slate-200 py-2.5 overflow-hidden border-b border-gold/20 text-xs tracking-wider uppercase font-medium relative z-50">
+  <div class="promo-track flex items-center gap-16">
+    @for (i of [1,2,3]; track i) {
+      <div class="flex items-center gap-16 shrink-0" [attr.aria-hidden]="i > 1 ? true : null">
+        <div class="flex items-center gap-3">
+          <span>⚡ Elevate your wardrobe. Use code</span>
+          <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-bold tracking-widest text-[11px]">WELCOME10</span>
+          <span>for 15% off your first custom order. Free shipping across India.</span>
+        </div>
+        <span class="text-amber-400/60 font-serif text-base">✦</span>
+      </div>
+    }
+  </div>
+</div>
+
+<main>
+  <section class="hero-landing">
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://img.magnific.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe_627829-1434.jpg?semt=ais_hybrid&w=740&q=80');"></div>
+      <div class="hero-slide" style="background-image: url('https://www.shutterstock.com/image-photo/please-generate-group-photo-many-260nw-2619451489.jpg');"></div>
+    </div>
+    <div class="container hero-panel">
+      <p class="eyebrow">Men's Threads Atelier</p>
+      <h1 class="headline">Built for the modern man who values premium fit and effortless style.</h1>
+      <p class="subtext">Discover crisp tailored essentials, elevated streetwear and seamless shopping across your favorite collections.</p>
+      <div class="hero-actions">
+        <a routerLink="/shop" class="btn btn-primary">Shop Now</a>
+        <a routerLink="/login" class="btn btn-outline">Login</a>
+        <a routerLink="/register" class="btn btn-outline">Register</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-banner container">
+    <div class="section-title">Featured Collection</div>
+    <article class="featured-card">
+      <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1600&q=80" alt="Featured menswear collection" />
+      <div class="featured-content">
+        <p>Editor's pick</p>
+        <h3>Seasonal wardrobe essentials with elevated tailoring</h3>
+        <a routerLink="/shop">Explore the collection</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="collection-section container">
+    <div class="section-title">Featured Collections</div>
+    <div class="collection-grid">
+      <article class="collection-tile">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1621335829175-95f437384d7c?auto=format&fit=crop&w=1200&q=80" alt="Tailored Suits" />
+        <div class="collection-overlay"><div><p class="text-sm uppercase tracking-[0.22em]">Tailored</p><h3>Sharp suiting for evening and office</h3></div></div>
+      </article>
+      <article class="collection-tile">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1200&q=80" alt="Luxury Shirts" />
+        <div class="collection-overlay"><div><p class="text-sm uppercase tracking-[0.22em]">Essential</p><h3>Textured shirts with refined drape</h3></div></div>
+      </article>
+      <article class="collection-tile">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80" alt="Premium Casual Shirts" />
+        <div class="collection-overlay"><div><p class="text-sm uppercase tracking-[0.22em]">Limited</p><h3>Street-ready staples with smart details</h3></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container py-16">
+    <div class="section-title">Why Choose Men's Threads</div>
+    <div class="feature-grid">
+      <div class="feature-card"><span class="text-3xl">✓</span><h3>Curated luxury essentials</h3><p>Designed for confident wear and effortless wardrobe elevation.</p></div>
+      <div class="feature-card"><span class="text-3xl">⚡</span><h3>Fast checkout</h3><p>Secure payment and quick delivery make shopping smooth every time.</p></div>
+      <div class="feature-card"><span class="text-3xl">🔒</span><h3>Trusted experience</h3><p>Every order is backed by customer-first support and transparent returns.</p></div>
+    </div>
+  </section>
+
+  <section class="container py-16">
+    <div class="section-title">Best Sellers</div>
+    <div class="product-grid">
+      <article class="product-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" alt="Premium shirt" />
+        <div class="product-body"><p class="eyebrow">Bestseller</p><h3>Signature Tailored Shirt</h3><p>Super soft fabric with a refined cut that works for office, evening, and travel.</p><a routerLink="/shop" class="btn btn-outline">View Product</a></div>
+      </article>
+      <article class="product-card">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1200&q=80" alt="Premium suit" />
+        <div class="product-body"><p class="eyebrow">Editor's Choice</p><h3>Contemporary Suiting</h3><p>Structured tailoring and sleek details for a powerful look with effortless wear.</p><a routerLink="/shop" class="btn btn-outline">View Collection</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="badge-strip container">
+    <div class="badge-item">Free shipping</div>
+    <div class="badge-item">Easy returns</div>
+    <div class="badge-item">Secure checkout</div>
+    <div class="badge-item">Fit guarantee</div>
+    <div class="badge-item">Made in India</div>
+  </section>
+
+  <section class="py-16 bg-slate-900/40 overflow-hidden border-t border-b border-slate-800/50">
+    <div class="container mx-auto mb-10 px-4">
+      <div class="section-title !mb-2">What Our Customers Say</div>
+      <p class="text-center text-slate-400 text-sm tracking-wide uppercase">Join thousands of gentlemen wearing Atelier</p>
+    </div>
+    <div class="w-full overflow-hidden relative">
+      <div class="marquee-container gap-6 flex">
+        @for (r of marqueeReviews(); track $index) {
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">{{ r.text }}</p>
+            <div class="font-semibold text-sm text-slate-200">{{ r.author }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><p class="footer-title">Atelier Headquarters</p><p>123 Fashion Tech Boulevard<br>Suite 400<br>Chennai, India</p></div>
+    <div>
+      <p class="footer-title">Explore</p>
+      <a class="footer-link" routerLink="/shop">Home</a>
+      <a class="footer-link" routerLink="/login">Login</a>
+      <a class="footer-link" routerLink="/register">Create account</a>
+      <a class="footer-link" routerLink="/landing">Landing</a>
+    </div>
+    <div><p class="footer-title">Support</p><a class="footer-link" href="#">Terms</a><a class="footer-link" href="#">Privacy</a></div>
+    <div><p class="footer-title">Contact</p><p>support&#64;mensthreads.com<br>+91 98765 43210</p></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Men's Threads Co. All Rights Reserved.</div>
+</footer>

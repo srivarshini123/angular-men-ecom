@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEN'S THREADS | Premium Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/ui.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: radial-gradient(circle at top left, rgba(201, 169, 98, 0.12), transparent 35%), var(--bg); color: var(--text); }
+    .page-header {
+      padding: 10px 0;
+      background: rgba(15, 20, 25, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header .inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand {
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero-landing {
+      min-height: 72vh;
+      display: grid;
+      align-items: center;
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top left, rgba(15, 20, 25, 0.5), rgba(15, 20, 25, 0.95));
+    }
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 0;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      animation: hero-fade 12s infinite ease-in-out;
+    }
+    .hero-slide:nth-child(1) { animation-delay: 0s; }
+    .hero-slide:nth-child(2) { animation-delay: 4s; }
+    .hero-slide:nth-child(3) { animation-delay: 8s; }
+    .hero-landing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,20,25,0.65), rgba(15,20,25,0.75));
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-panel {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 40px;
+    }
+    @keyframes hero-fade {
+      0%, 8.33% { opacity: 0; }
+      16.66%, 33.33% { opacity: 1; }
+      41.66%, 100% { opacity: 0; }
+    }
+    .eyebrow { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 1rem; }
+    .headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 5vw, 5rem); line-height: 0.95; color: var(--text); margin: 0; }
+    .subtext { color: var(--muted); font-size: 1.05rem; line-height: 1.9; margin: 1.5rem auto 0; max-width: 42rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+    .hero-actions .btn-primary { min-width: 170px; text-decoration: none; }
+    .hero-actions .btn-outline { min-width: 170px; background-color: #0f172a; border-color: #0f172a; color: var(--text); text-decoration: none; }
+    .featured-banner { padding: 3rem 0; }
+    .featured-card { position: relative; overflow: hidden; min-height: 320px; border-radius: 28px; background: linear-gradient(180deg, rgba(15,23,42,0.45), rgba(15,23,42,0.45)); }
+    .featured-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: transform 0.4s ease; }
+    .featured-card:hover img { transform: scale(1.03); }
+    .featured-card .featured-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem; color: white; z-index: 2; }
+    .featured-card .featured-content p { margin: 0; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.8); font-size: 0.85rem; }
+    .featured-card .featured-content h3 { margin: 0.75rem 0 1rem; font-size: clamp(2rem, 2.5vw, 2.75rem); line-height: 1.05; }
+    .featured-card .featured-content a { display: inline-flex; align-items: center; justify-content: center; width: max-content; padding: 0.9rem 1.6rem; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.26); color: white; text-decoration: none; font-weight: 600; transition: background 0.25s ease; }
+    .featured-card .featured-content a:hover { background: rgba(255,255,255,0.2); }
+    .collection-section { padding: 3rem 0; }
+    .section-title { font-size: clamp(2rem, 3vw, 3rem); font-weight: 700; color: var(--text); margin-bottom: 2rem; text-align: center; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .feature-card { padding: 2rem; border-radius: 30px; background: var(--surface); box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12); border: 1px solid rgba(255, 255, 255, 0.06); }
+    .feature-card h3 { margin-top: 1rem; font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .feature-card p { margin-top: 0.85rem; color: var(--muted); line-height: 1.8; }
+    .collection-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .collection-tile { position: relative; border-radius: 28px; overflow: hidden; min-height: 340px; }
+    .collection-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .collection-tile:hover img { transform: scale(1.05); }
+    .collection-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.6) 100%); display: flex; align-items: flex-end; padding: 2rem; }
+    .collection-overlay h3, .collection-overlay p { margin: 0; color: white; }
+    .footer { padding: 4rem 0 2rem; background: #0f172a; color: #cbd5e1; }
+    .footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .footer-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.28em; color: #93c5fd; margin-bottom: 1rem; }
+    .footer-link { display: block; margin-bottom: 0.75rem; color: #e2e8f0; transition: color 0.25s ease; }
+    .footer-link:hover {border-color: var(--gold); color: var(--gold); text-decoration: none; }
+    .footer-bottom { margin-top: 2rem; text-align: center; color: #94a3b8; font-size: 0.875rem; }
+    @media (max-width: 768px) {
+      .page-header .inner { flex-direction: column; align-items: flex-start; }
+      .hero-landing { padding: 2.5rem 0; }
+      .hero-panel { padding: 0 1rem; }
+      .hero-actions { flex-direction: column; }
+    }
+
+    /* Infinite Marquee Animation Logic */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-container {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+/* Pause the scrolling on hover so users can comfortably read a review */
+.marquee-container:hover {
+  animation-play-state: paused;
+}
+
+.review-card {
+  width: 320px;
+  flex-shrink: 0;
+  padding: 1.75rem;
+  border-radius: 24px;
+  background: var(--surface, #1e293b);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Promo Top Banner Marquee Logic */
+@keyframes promo-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.33%); }
+}
+
+.promo-track {
+  display: flex;
+  width: max-content;
+  animation: promo-marquee 25s linear infinite;
+}
+
+/* Optional: pause on hover so they can easily copy the code */
+.promo-track:hover {
+  animation-play-state: paused;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+}
+.product-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+.product-body {
+  padding: 1.5rem;
+}
+.badge-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  padding: 2rem 0;
+}
+.badge-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.newsletter-panel {
+  padding: 2.5rem 0;
+  display: flex;
+  justify-content: center;
+}
+.newsletter-card {
+  display: grid;
+  gap: 1.5rem;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  padding: 1.75rem;
+  width: min(100%, 760px);
+  max-width: 760px;
+  box-sizing: border-box;
+}
+.newsletter-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+.newsletter-form input {
+  min-width: 0;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+.newsletter-form input::placeholder {
+  color: rgba(203, 213, 225, 0.7);
+}
+@media (max-width: 768px) {
+  .newsletter-form {
+    grid-template-columns: 1fr;
+  }
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.faq-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  padding: 2rem;
+}
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.social-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  padding: 2rem;
+}
+@media (max-width: 768px) {
+  .newsletter-form {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container inner">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+  <!-- Minimalist Premium Icon Geometric Motif -->
+  <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400/20 to-amber-500/5 border border-amber-400/30 group-hover:border-amber-400 transition-colors duration-300">
+    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"></path>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 0 0 .495-7.467 5.99 5.99 0 0 0-1.925 3.546 5.974 5.974 0 0 1-2.133-1A3.75 3.75 0 0 0 12 18Z"></path>
+    </svg>
+  </div>
+  
+  <!-- Premium Brand Text -->
+  <div class="flex flex-col select-none" style="text-decoration: none;">
+    <span style="text-decoration: none;" class="text-base font-bold tracking-[0.25em] text-amber-400 uppercase leading-none font-serif">Atelier</span>
+    <span style="text-decoration: none;" class="text-[8px] tracking-[0.38em] text-slate-400 uppercase font-sans mt-1 font-semibold">Men's Threads</span>
+  </div>
+</a>
+      <div class="nav-links">
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= PASTE THE PROMO BANNER HTML HERE ================= -->
+  <div class="w-full bg-slate-950 text-slate-200 py-2.5 overflow-hidden border-b border-gold/20 text-xs tracking-wider uppercase font-medium relative z-50">
+    <div class="promo-track flex items-center gap-16">
+      
+      <!-- Repeat instance 1 -->
+      <div class="flex items-center gap-16 shrink-0">
+        <div class="flex items-center gap-3">
+          <span>⚡ Elevate your wardrobe. Use code</span>
+          <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-bold tracking-widest text-[11px]">WELCOME10</span>
+          <span>for 15% off your first custom order. Free shipping across India.</span>
+        </div>
+        <span class="text-amber-400/60 font-serif text-base">✦</span>
+      </div>
+
+      <!-- Repeat instance 2 -->
+      <div class="flex items-center gap-16 shrink-0" aria-hidden="true">
+        <div class="flex items-center gap-3">
+          <span>⚡ Elevate your wardrobe. Use code</span>
+          <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-bold tracking-widest text-[11px]">WELCOME10</span>
+          <span>for 15% off your first custom order. Free shipping across India.</span>
+        </div>
+        <span class="text-amber-400/60 font-serif text-base">✦</span>
+      </div>
+
+      <!-- Repeat instance 3 -->
+      <div class="flex items-center gap-16 shrink-0" aria-hidden="true">
+        <div class="flex items-center gap-3">
+          <span>⚡ Elevate your wardrobe. Use code</span>
+          <span class="bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-bold tracking-widest text-[11px]">WELCOME10</span>
+          <span>for 15% off your first custom order. Free shipping across India.</span>
+        </div>
+        <span class="text-amber-400/60 font-serif text-base">✦</span>
+      </div>
+
+    </div>
+  </div>
+  <!-- =================================================================== -->
+    <!-- ... rest of your page layout ... -->
+
+  <main>
+    <section class="hero-landing">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://img.magnific.com/free-photo/group-six-indian-businessman-suits-posed-outdoor-winter-day-europe_627829-1434.jpg?semt=ais_hybrid&w=740&q=80');"></div>
+        <div class="hero-slide" style="background-image: url('https://www.shutterstock.com/image-photo/please-generate-group-photo-many-260nw-2619451489.jpg');"></div>
+      </div>
+      <div class="container hero-panel">
+        <p class="eyebrow">Men's Threads Atelier</p>
+        <h1 class="headline">Built for the modern man who values premium fit and effortless style.</h1>
+        <p class="subtext">Discover crisp tailored essentials, elevated streetwear and seamless shopping across your favorite collections.</p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn btn-primary">Shop Now</a>
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="register.html" class="btn btn-outline">Register</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-banner container">
+      <div class="section-title">Featured Collection</div>
+      <article class="featured-card">
+        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1600&q=80" alt="Featured menswear collection" />
+        <div class="featured-content">
+          <p>Editor's pick</p>
+          <h3>Seasonal wardrobe essentials with elevated tailoring</h3>
+          <a href="index.html">Explore the collection</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="collection-section container">
+      <div class="section-title">Featured Collections</div>
+      <div class="collection-grid">
+        <article class="collection-tile">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1621335829175-95f437384d7c?auto=format&fit=crop&w=1200&q=80" alt="Tailored Suits" />
+          <div class="collection-overlay">
+            <div>
+              <p class="text-sm uppercase tracking-[0.22em]">Tailored</p>
+              <h3>Sharp suiting for evening and office</h3>
+            </div>
+          </div>
+        </article>
+        <article class="collection-tile">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1200&q=80" alt="Luxury Shirts" />          <div class="collection-overlay">
+            <div>
+              <p class="text-sm uppercase tracking-[0.22em]">Essential</p>
+              <h3>Textured shirts with refined drape</h3>
+            </div>
+          </div>
+        </article>
+        <article class="collection-tile">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1200&q=80" alt="Premium Casual Shirts" />          <div class="collection-overlay">
+            <div>
+              <p class="text-sm uppercase tracking-[0.22em]">Limited</p>
+              <h3>Street-ready staples with smart details</h3>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container py-16">
+      <div class="section-title">Why Choose Men's Threads</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="text-3xl">✓</span>
+          <h3>Curated luxury essentials</h3>
+          <p>Designed for confident wear and effortless wardrobe elevation.</p>
+        </div>
+        <div class="feature-card">
+          <span class="text-3xl">⚡</span>
+          <h3>Fast checkout</h3>
+          <p>Secure payment and quick delivery make shopping smooth every time.</p>
+        </div>
+        <div class="feature-card">
+          <span class="text-3xl">🔒</span>
+          <h3>Trusted experience</h3>
+          <p>Every order is backed by customer-first support and transparent returns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-16">
+      <div class="section-title">Best Sellers</div>
+      <div class="product-grid">
+        <article class="product-card">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" alt="Premium shirt" />
+          <div class="product-body">
+            <p class="eyebrow">Bestseller</p>
+            <h3>Signature Tailored Shirt</h3>
+            <p>Super soft fabric with a refined cut that works for office, evening, and travel.</p>
+            <a href="index.html" class="btn btn-outline">View Product</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1200&q=80" alt="Premium suit" />
+          <div class="product-body">
+            <p class="eyebrow">Editor’s Choice</p>
+            <h3>Contemporary Suiting</h3>
+            <p>Structured tailoring and sleek details for a powerful look with effortless wear.</p>
+            <a href="index.html" class="btn btn-outline">View Collection</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container py-16">
+      <div class="section-title">Why Atelier?</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Craftsmanship first</h3>
+          <p>Premium fabrics and tailored details make every piece feel personal and refined.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Trusted quality</h3>
+          <p>Designed in India with modern patterns, rich textures, and timeless finishes.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Effortless luxury</h3>
+          <p>Polished silhouettes, easy care, and a confident fit for everyday wardrobes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="badge-strip container">
+      <div class="badge-item">Free shipping</div>
+      <div class="badge-item">Easy returns</div>
+      <div class="badge-item">Secure checkout</div>
+      <div class="badge-item">Fit guarantee</div>
+      <div class="badge-item">Made in India</div>
+    </section>
+
+    <section class="container newsletter-panel">
+      <div class="newsletter-card">
+        <div>
+          <p class="eyebrow">Stay in the loop</p>
+          <h2 class="section-title !mb-4">Get 10% off your first order</h2>
+          <p>Subscribe for early access to new drops, curated offers, and exclusive Atelier updates.</p>
+        </div>
+        <form class="newsletter-form" action="#" method="post">
+          <input type="email" name="email" placeholder="Enter your email address" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="container py-16">
+      <div class="section-title">Shop with confidence</div>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Fit Guarantee</h3>
+          <p>Receive expert help choosing the right size or exchange your order with ease.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Fast Delivery</h3>
+          <p>Reliable shipping across India so your style refresh arrives quickly.</p>
+        </div>
+        <div class="faq-card">
+          <h3>24/7 Support</h3>
+          <p>Our team is ready to help with sizing, orders, and styling questions at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container py-16">
+      <div class="section-title">Trusted across India</div>
+      <p class="subtext">Thousands of customers choose Atelier for premium menswear with impeccable fit, finish, and service.</p>
+      <div class="social-grid">
+        <div class="social-card">
+          <span class="eyebrow">Instagram</span>
+          <h3>32k followers</h3>
+          <p>See styling inspiration and customer stories from our featured collections.</p>
+        </div>
+        <div class="social-card">
+          <span class="eyebrow">Customer reviews</span>
+          <h3>4.9/5 rating</h3>
+          <p>Highly rated for quality, delivery, and attentive support on every order.</p>
+        </div>
+        <div class="social-card">
+          <span class="eyebrow">Repeat customers</span>
+          <h3>85% reorder rate</h3>
+          <p>Shoppers come back for the fit, comfort, and elegant wardrobe essentials.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GLOBAL REVIEWS SECTION ================= -->
+    <section class="py-16 bg-slate-900/40 overflow-hidden border-t border-b border-slate-800/50">
+      <div class="container mx-auto mb-10 px-4">
+        <div class="section-title !mb-2">What Our Customers Say</div>
+        <p class="text-center text-slate-400 text-sm tracking-wide uppercase">Join thousands of gentlemen wearing Atelier</p>
+      </div>
+
+      <!-- Marquee Wrapper Window -->
+      <div class="w-full overflow-hidden relative mask-edges">
+        <!-- Inside track containing two identical sets of 10+ reviews for seamless looping -->
+        <div class="marquee-container gap-6 flex">
+          
+          <!-- ================= GROUP 1 (11 Reviews) ================= -->
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The fit on the luxury shirts is incredible. It drapes perfectly around the shoulders without feeling restrictive at all."</p>
+            <div class="font-semibold text-sm text-slate-200">— Rahul S., Chennai</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Hands down the best smart-casual shirts I own. The attention to fine stitch details and premium fabric is highly obvious."</p>
+            <div class="font-semibold text-sm text-slate-200">— Vikram Malhotra</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Incredibly fast checkout and secure processing. Received my sharp suiting package in perfect condition within 2 days."</p>
+            <div class="font-semibold text-sm text-slate-200">— Adithya K.</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Atelier has completely elevated my office wardrobe essentials. Highly recommend the tailored collection."</p>
+            <div class="font-semibold text-sm text-slate-200">— Rohan Mehra</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The smart street-ready staples are exceptionally comfortable. They hold up amazingly well even after multiple structural washes."</p>
+            <div class="font-semibold text-sm text-slate-200">— Dev Anand, Mumbai</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Perfect minimalistic aesthetic layout. Finding sizes and checking out took me less than a minute. Flawless experience!"</p>
+            <div class="font-semibold text-sm text-slate-200">— Karthik R.</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Excellent customer support backend. Had a slight sizing alteration query and it was completely sorted within hours."</p>
+            <div class="font-semibold text-sm text-slate-200">— Sanjay Dutt</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The fabrics are incredibly soft yet durable. You can tell this is built by people who genuinely care about premium mens apparel."</p>
+            <div class="font-semibold text-sm text-slate-200">— Arjun Kapoor</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Finally an Indian premium atelier brand delivering custom levels of structured luxury fit for standard ready-to-wear."</p>
+            <div class="font-semibold text-sm text-slate-200">— Vijay V., Bangalore</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The Evening collection suits got me endless compliments. This is my permanent wardrobe destination moving forward."</p>
+            <div class="font-semibold text-sm text-slate-200">— Preetham J.</div>
+          </div>
+
+          <div class="review-card">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Seamless transaction, crisp packaging box presentation, and exceptional design cuts. Couldn't ask for more."</p>
+            <div class="font-semibold text-sm text-slate-200">— Manoj Kumar</div>
+          </div>
+
+          <!-- ================= GROUP 2 (Duplicate clone for endless cycle loop) ================= -->
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The fit on the luxury shirts is incredible. It drapes perfectly around the shoulders without feeling restrictive at all."</p>
+            <div class="font-semibold text-sm text-slate-200">— Rahul S., Chennai</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Hands down the best smart-casual shirts I own. The attention to fine stitch details and premium fabric is highly obvious."</p>
+            <div class="font-semibold text-sm text-slate-200">— Vikram Malhotra</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Incredibly fast checkout and secure processing. Received my sharp suiting package in perfect condition within 2 days."</p>
+            <div class="font-semibold text-sm text-slate-200">— Adithya K.</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Atelier has completely elevated my office wardrobe essentials. Highly recommend the tailored collection."</p>
+            <div class="font-semibold text-sm text-slate-200">— Rohan Mehra</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The smart street-ready staples are exceptionally comfortable. They hold up amazingly well even after multiple structural washes."</p>
+            <div class="font-semibold text-sm text-slate-200">— Dev Anand, Mumbai</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Perfect minimalistic aesthetic layout. Finding sizes and checking out took me less than a minute. Flawless experience!"</p>
+            <div class="font-semibold text-sm text-slate-200">— Karthik R.</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Excellent customer support backend. Had a slight sizing alteration query and it was completely sorted within hours."</p>
+            <div class="font-semibold text-sm text-slate-200">— Sanjay Dutt</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The fabrics are incredibly soft yet durable. You can tell this is built by people who genuinely care about premium mens apparel."</p>
+            <div class="font-semibold text-sm text-slate-200">— Arjun Kapoor</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Finally an Indian premium atelier brand delivering custom levels of structured luxury fit for standard ready-to-wear."</p>
+            <div class="font-semibold text-sm text-slate-200">— Vijay V., Bangalore</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"The Evening collection suits got me endless compliments. This is my permanent wardrobe destination moving forward."</p>
+            <div class="font-semibold text-sm text-slate-200">— Preetham J.</div>
+          </div>
+
+          <div class="review-card" aria-hidden="true">
+            <div class="flex items-center gap-1 text-amber-400 mb-3">★★★★★</div>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">"Seamless transaction, crisp packaging box presentation, and exceptional design cuts. Couldn't ask for more."</p>
+            <div class="font-semibold text-sm text-slate-200">— Manoj Kumar</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Atelier Headquarters</p>
+        <p>123 Fashion Tech Boulevard<br>Suite 400<br>Chennai, India</p>
+      </div>
+      <div>
+        <p class="footer-title">Explore</p>
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="login.html">Login</a>
+        <a class="footer-link" href="register.html">Create account</a>
+        <a class="footer-link" href="landing.html">Landing</a>
+      </div>
+      <div>
+        <p class="footer-title">Support</p>
+        <a class="footer-link" href="#">Terms</a>
+        <a class="footer-link" href="#">Privacy</a>
+        <a class="footer-link" href="#">Shipping</a>
+        <a class="footer-link" href="#">About Us</a>
+      </div>
+      <div>
+        <p class="footer-title">Contact</p>
+        <p>support@mensthreads.com<br>+91 98765 43210</p>
+        <p class="footer-link">Mon–Sat: 10am–7pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Men's Threads Co. All Rights Reserved.</div>
+  </footer>
+
+  <script src="/js/ui.js"></script>
+  <script src="/js/common.js"></script>
+</body>
+</html>

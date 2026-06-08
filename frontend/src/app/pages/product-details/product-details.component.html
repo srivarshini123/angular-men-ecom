@@ -1,0 +1,97 @@
+<app-navbar variant="shop" brandLink="/shop" />
+
+<div class="container">
+  @if (loading) {
+    <p class="loading">Loading product…</p>
+  } @else if (error) {
+    <p class="error-msg">{{ error }}</p>
+  } @else if (product) {
+    <div class="detail-layout animate-fade-in">
+      <div class="detail-image" [class]="product.imageUrl ? '' : (product.imageKey || '')">
+        @if (product.imageUrl) {
+          <img [src]="product.imageUrl" [alt]="product.name" />
+        }
+      </div>
+      <div>
+        <span class="category">{{ product.category }}</span>
+        <h1 style="font-family: var(--font-display); font-size: 2.25rem; font-weight: 500; margin: 0.25rem 0;">{{ product.name }}</h1>
+        <div class="rating">{{ starsDisplay }}<span>({{ product.reviewCount }} reviews)</span></div>
+        <p style="color: var(--muted); margin-bottom: 1rem;">{{ product.description || '' }}</p>
+        <p class="detail-price">{{ formatPrice(selectedVariant ? selectedVariant.price : product.basePrice) }}</p>
+
+        <div class="variant-section">
+          <label>Size</label>
+          <div class="size-row">
+            @for (s of sizes; track s) {
+              <button type="button" class="size-btn" [class.selected]="s === selectedSize" (click)="selectSize(s)">{{ s }}</button>
+            }
+          </div>
+          <label>Color</label>
+          <div class="color-row">
+            @for (c of colors; track c) {
+              <button
+                type="button"
+                class="color-swatch"
+                [class.selected]="c === selectedColor"
+                [title]="c"
+                [style.background]="colorCss(c)"
+                (click)="selectColor(c)"
+              ></button>
+            }
+          </div>
+          <p class="stock-msg" [class.low]="stockLow">{{ stockMsg }}</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" [disabled]="actionsDisabled" (click)="addToCart()">Add to Cart</button>
+          <button type="button" class="btn btn-outline" [disabled]="actionsDisabled" (click)="buyNow()">Buy Now</button>
+        </div>
+
+        <div class="reviews-box">
+          <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 1rem;">Customer Reviews</h2>
+          @if (product.reviewCount === 0) {
+            <p style="color: var(--muted); margin-bottom: 1rem;">No reviews yet.</p>
+          } @else {
+            @for (r of product.reviews; track $index) {
+              <div class="review-item" style="margin-bottom: 1rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap: 0.75rem; flex-wrap:wrap;">
+                  <strong>{{ r.authorName }}</strong>
+                  <span>{{ '★'.repeat(r.stars) }}{{ '☆'.repeat(5 - r.stars) }}</span>
+                </div>
+                <p style="color: var(--muted); margin: 0.35rem 0 0.25rem;">{{ r.comment || '' }}</p>
+                <div style="font-size:0.85rem; color: var(--muted);">{{ r.createdAt ? (r.createdAt | date:'mediumDate') : '' }}</div>
+              </div>
+            }
+          }
+
+          @if (loggedIn && product.canReview) {
+            <div class="review-form" style="margin-top: 1.5rem;">
+              <h3 style="font-family: var(--font-display); margin-bottom: 0.75rem;">Share your review</h3>
+              <div class="star-picker" style="margin-bottom: 1rem; font-size: 1.75rem;">
+                @for (s of [1,2,3,4,5]; track s) {
+                  <button
+                    type="button"
+                    class="star-btn"
+                    [class.active]="s <= selectedReviewStars"
+                    (click)="setReviewStars(s)"
+                    style="background:none;border:none;cursor:pointer;font-size:1.75rem;"
+                    [style.color]="s <= selectedReviewStars ? '#f59e0b' : '#d1d5db'"
+                  >{{ s <= selectedReviewStars ? '★' : '☆' }}</button>
+                }
+              </div>
+              <textarea [(ngModel)]="reviewComment" rows="4" placeholder="Write your comment (optional)" style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:0.5rem;resize:vertical; color: #1e3a5f;"></textarea>
+              <button type="button" class="btn btn-primary" style="margin-top:0.75rem; color: #1e3a5f;" (click)="submitReview()">Submit review</button>
+            </div>
+          } @else if (loggedIn) {
+            <div class="review-form" style="margin-top: 1.5rem; opacity:0.85;">
+              <h3 style="font-family: var(--font-display); margin-bottom: 0.75rem;">Share your review</h3>
+              <p style="color: var(--muted); margin-top:0.5rem;">You can submit a review after delivery. Check your <a routerLink="/orders">orders</a>.</p>
+            </div>
+          } @else {
+            <p style="color: var(--muted); margin-top: 1rem;"><a routerLink="/login">Sign in</a> to write a review.</p>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
